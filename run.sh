@@ -14,5 +14,5 @@ if [ -z "${JAVAFX_HOME:-}" ] || [ ! -f "$JAVAFX_HOME/lib/javafx.controls.jar" ];
     exit 1
 fi
 mkdir -p out
-javac -encoding UTF-8 --module-path "$JAVAFX_HOME/lib" --add-modules javafx.controls -d out ./*.java
+javac -encoding UTF-8 --module-path "$JAVAFX_HOME/lib" --add-modules javafx.controls -d out ./src/*.java
 java --module-path "$JAVAFX_HOME/lib" --add-modules javafx.controls -cp out StudentOrganizer

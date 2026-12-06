@@ -4,16 +4,33 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c2323023-ab65-421b-882b-93ff9751e59c" name="Changes" comment="" />
+    <list default="true" id="c2323023-ab65-421b-882b-93ff9751e59c" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Activity.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Course.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Dashboard.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Event.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Exam.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/InputCheck.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Organizer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/OrganizerFile.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/StudentOrganizer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/StudySession.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/run.bat" beforeDir="false" afterPath="$PROJECT_DIR$/run.bat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/run.sh" beforeDir="false" afterPath="$PROJECT_DIR$/run.sh" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 3,
-  "fromUser": false
-}]]></component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3,
+  &quot;fromUser&quot;: false
+}</component>
   <component name="ProjectId" id="3N62gfRzcO9loWGrZTl5kts4aS5" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -25,6 +42,7 @@
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
@@ -49,9 +67,21 @@
     <configuration name="StudentOrganizer" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="StudentOrganizer" />
       <module name="StudentOrganizer" />
+      <option name="VM_PARAMETERS" value="--module-path &quot;C:\Users\da-ni\Downloads\openjfx-17.0.21_windows-x64_bin-sdk\javafx-sdk-17.0.21\lib&quot; --add-modules javafx.controls" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
+    </configuration>
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="StudentOrganizer" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="StudentOrganizer" />
+      <option name="filePath" />
+      <method v="2" />
     </configuration>
     <recent_temporary>
       <list>
@@ -78,5 +108,16 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
 </project>

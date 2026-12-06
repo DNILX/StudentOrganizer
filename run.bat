@@ -20,7 +20,7 @@ if not exist "%JAVAFX_HOME%\lib\javafx.controls.jar" (
     exit /b 1
 )
 if not exist out mkdir out
-javac -encoding UTF-8 --module-path "%JAVAFX_HOME%\lib" --add-modules javafx.controls -d out *.java
+javac -encoding UTF-8 --module-path "%JAVAFX_HOME%\lib" --add-modules javafx.controls -d out src\*.java
 if errorlevel 1 (
     echo Compilation failed. Check the JDK and JavaFX versions.
     pause
