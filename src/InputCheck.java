@@ -1,18 +1,30 @@
 public class InputCheck {
+    public static String clean(String value) {
+        int first = 0;
+        int last = value.length();
+        while (first < last && value.charAt(first) == ' ') {
+            first++;
+        }
+        while (last > first && value.charAt(last - 1) == ' ') {
+            last--;
+        }
+        return value.substring(first, last);
+    }
+
     public static String text(String value, String name) {
-        if (value == null || value.trim().isEmpty()) {
+        if (value == null || clean(value).length() == 0) {
             throw new IllegalArgumentException(name + " is required.");
         }
         if (value.indexOf('\n') >= 0 || value.indexOf('\r') >= 0) {
             throw new IllegalArgumentException(name + " must be on one line.");
         }
-        return value.trim();
+        return clean(value);
     }
 
     public static String choice(String value, String[] choices, String name) {
         for (int i = 0; i < choices.length; i++) {
-            if (choices[i].equals(value)) {
-                return value;
+            if (choices[i].equalsIgnoreCase(clean(value))) {
+                return choices[i];
             }
         }
         throw new IllegalArgumentException("Choose a valid " + name + ".");
@@ -41,14 +53,18 @@ public class InputCheck {
         int year = Integer.parseInt(yearPart);
         int month = Integer.parseInt(monthPart);
         int day = Integer.parseInt(dayPart);
+        if (year < 1 || month < 1 || month > 12 || day < 1 || day > daysInMonth(year, month)) {
+            throw new IllegalArgumentException("Enter a real calendar date.");
+        }
+        return value;
+    }
+
+    public static int daysInMonth(int year, int month) {
         int[] days = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
         if (year % 400 == 0 || (year % 4 == 0 && year % 100 != 0)) {
             days[1] = 29;
         }
-        if (year < 1 || month < 1 || month > 12 || day < 1 || day > days[month - 1]) {
-            throw new IllegalArgumentException("Enter a real calendar date.");
-        }
-        return value;
+        return days[month - 1];
     }
 
     public static String time(String value) {

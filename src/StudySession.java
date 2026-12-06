@@ -13,11 +13,23 @@ public class StudySession extends Activity {
         this.durationMinutes = durationMinutes;
     }
 
-    public int getDurationMinutes() { return durationMinutes; }
+    public int getDurationMinutes() {
+        return durationMinutes;
+    }
+
+    // The file stores just the number so it can be read back as an int.
+    @Override
+    public String getFileDetail() {
+        return Integer.toString(durationMinutes);
+    }
 
     @Override
-    public String getType() { return "Study session"; }
+    public String getType() {
+        return "Study session";
+    }
 
     @Override
-    public String getDetails() { return durationMinutes + " minutes"; }
+    public String getDetails() {
+        return durationMinutes + " minutes";
+    }
 }

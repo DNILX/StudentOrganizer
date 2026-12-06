@@ -1,44 +1,67 @@
-STUDENT_ORGANIZER_1
-2
-ICS108
+STUDENT_ORGANIZER_3
+5
 Object-Oriented Programming
 Instructor A
-MATH201
+0101000
+08:00
+09:15
 Calculus III
 Instructor B
-6
+1010100
+11:00
+11:50
+Islamic Studies
+Instructor C
+1010000
+08:00
+08:50
+English Composition
+Instructor D
+1010100
+09:00
+09:50
+General Physics
+Instructor E
+1010000
+10:00
+10:50
+7
 Exam
 Java final exam
 2026-12-20
 09:00
 High
-ICS108
+Object-Oriented Programming
 false
 Final
+
 Exam
 Calculus quiz
 2026-12-10
 10:00
 Medium
-MATH201
+Calculus III
 false
 Quiz
+
 Event
 Submit project
 2026-12-15
 23:59
 High
-ICS108
+Object-Oriented Programming
 false
 Deadline
+
 Study session
 Practice inheritance
 2026-12-08
 18:00
 Medium
-ICS108
+Object-Oriented Programming
 false
 90
+
 Event
 Meet friends
 2026-12-11
@@ -47,11 +70,22 @@ Low
 
 false
 Social
+
 Event
 Read project requirements
 2026-12-05
 16:00
 Medium
-ICS108
+Object-Oriented Programming
 true
 Academic
+
+Event
+Project meeting
+2026-12-06
+12:45
+Medium
+
+false
+Academic
+13:45

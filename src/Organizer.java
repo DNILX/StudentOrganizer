@@ -10,35 +10,42 @@ public class Organizer {
     }
 
     // Return copies so other classes cannot directly add or remove list elements.
-    public ArrayList<Course> getCourses() { return new ArrayList<Course>(courses); }
-    public ArrayList<Activity> getActivities() { return new ArrayList<Activity>(activities); }
+    public ArrayList<Course> getCourses() {
+        return new ArrayList<Course>(courses);
+    }
 
-    public Course findCourse(String code) {
+    public ArrayList<Activity> getActivities() {
+        return new ArrayList<Activity>(activities);
+    }
+
+    public Course findCourse(String name) {
         for (Course course : courses) {
-            if (course.getCode().equalsIgnoreCase(code)) { return course; }
+            if (course.getName().equalsIgnoreCase(name)) {
+                return course;
+            }
         }
         return null;
     }
 
-    public void addCourse(String code, String name, String instructor) {
-        code = InputCheck.text(code, "Course code");
-        if (findCourse(code) != null) {
-            throw new IllegalArgumentException("That course code already exists.");
+    public void addCourse(String name, String instructor) {
+        name = InputCheck.text(name, "Course name");
+        if (findCourse(name) != null) {
+            throw new IllegalArgumentException("That course name already exists.");
         }
-        courses.add(new Course(code, name, instructor));
+        courses.add(new Course(name, instructor));
     }
 
-    public void updateCourse(Course course, String code, String name, String instructor) {
+    public void updateCourse(Course course, String name, String instructor) {
         if (!courses.contains(course)) {
             throw new IllegalArgumentException("Select a course first.");
         }
-        code = InputCheck.text(code, "Course code");
-        Course match = findCourse(code);
+        name = InputCheck.text(name, "Course name");
+        Course match = findCourse(name);
         if (match != null && match != course) {
-            throw new IllegalArgumentException("That course code already exists.");
+            throw new IllegalArgumentException("That course name already exists.");
         }
         // Activities refer to this same Course, so they show the updated information.
-        course.update(code, name, instructor);
+        course.update(name, instructor);
     }
 
     public void deleteCourse(Course course) {
@@ -66,7 +73,9 @@ public class Organizer {
 
     public void updateActivity(Activity oldActivity, Activity newActivity) {
         int index = activities.indexOf(oldActivity);
-        if (index < 0) { throw new IllegalArgumentException("Select an activity first."); }
+        if (index < 0) {
+            throw new IllegalArgumentException("Select an activity first.");
+        }
         checkCourse(newActivity);
         newActivity.setCompleted(oldActivity.isCompleted());
         activities.set(index, newActivity);
@@ -81,7 +90,9 @@ public class Organizer {
     public int getCompletedCount() {
         int count = 0;
         for (Activity activity : activities) {
-            if (activity.isCompleted()) { count++; }
+            if (activity.isCompleted()) {
+                count++;
+            }
         }
         return count;
     }
@@ -89,9 +100,11 @@ public class Organizer {
     public ArrayList<Activity> getSortedActivities(boolean openOnly, boolean priorityFirst) {
         ArrayList<Activity> sorted = new ArrayList<Activity>();
         for (Activity activity : activities) {
-            if (!openOnly || !activity.isCompleted()) { sorted.add(activity); }
+            if (!openOnly || !activity.isCompleted()) {
+                sorted.add(activity);
+            }
         }
-        // Selection sort, as covered in Chapter 14.
+        // Select the next activity for each position in the dashboard list.
         for (int i = 0; i < sorted.size() - 1; i++) {
             int first = i;
             for (int j = i + 1; j < sorted.size(); j++) {
@@ -108,11 +121,17 @@ public class Organizer {
 
     private int compare(Activity a, Activity b, boolean priorityFirst) {
         int priorityResult = a.getPriorityNumber() - b.getPriorityNumber();
-        if (priorityFirst && priorityResult != 0) { return priorityResult; }
+        if (priorityFirst && priorityResult != 0) {
+            return priorityResult;
+        }
         int dateResult = a.getDate().compareTo(b.getDate());
-        if (dateResult != 0) { return dateResult; }
+        if (dateResult != 0) {
+            return dateResult;
+        }
         int timeResult = a.getTime().compareTo(b.getTime());
-        if (timeResult != 0) { return timeResult; }
+        if (timeResult != 0) {
+            return timeResult;
+        }
         return priorityResult;
     }
 }

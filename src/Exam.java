@@ -12,8 +12,12 @@ public class Exam extends Activity {
     }
 
     @Override
-    public String getType() { return "Exam"; }
+    public String getType() {
+        return "Exam";
+    }
 
     @Override
-    public String getDetails() { return examType; }
+    public String getDetails() {
+        return examType;
+    }
 }

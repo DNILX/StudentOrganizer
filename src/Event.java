@@ -9,8 +9,12 @@ public class Event extends Activity {
     }
 
     @Override
-    public String getType() { return "Event"; }
+    public String getType() {
+        return "Event";
+    }
 
     @Override
-    public String getDetails() { return eventType; }
+    public String getDetails() {
+        return eventType;
+    }
 }
