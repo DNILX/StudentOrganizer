@@ -1,0 +1,57 @@
+STUDENT_ORGANIZER_1
+2
+ICS108
+Object-Oriented Programming
+Instructor A
+MATH201
+Calculus III
+Instructor B
+6
+Exam
+Java final exam
+2026-12-20
+09:00
+High
+ICS108
+false
+Final
+Exam
+Calculus quiz
+2026-12-10
+10:00
+Medium
+MATH201
+false
+Quiz
+Event
+Submit project
+2026-12-15
+23:59
+High
+ICS108
+false
+Deadline
+Study session
+Practice inheritance
+2026-12-08
+18:00
+Medium
+ICS108
+false
+90
+Event
+Meet friends
+2026-12-11
+19:30
+Low
+
+false
+Social
+Event
+Read project requirements
+2026-12-05
+16:00
+Medium
+ICS108
+true
+Academic
