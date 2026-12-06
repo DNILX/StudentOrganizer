@@ -4,8 +4,7 @@ public class Event extends Activity {
     public Event(String title, String date, String time, String priority,
                  Course course, String eventType) {
         super(title, date, time, priority, course);
-        this.eventType = InputCheck.choice(eventType,
-                new String[]{"Academic", "Social", "Personal", "Deadline"}, "event type");
+        this.eventType = InputCheck.text(eventType, "Event category");
     }
 
     @Override

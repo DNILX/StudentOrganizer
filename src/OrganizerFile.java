@@ -8,7 +8,7 @@ public class OrganizerFile {
     public static void save(Organizer organizer, String filename) throws IOException {
         PrintWriter output = new PrintWriter(new FileOutputStream(filename));
         try {
-            output.println("STUDENT_ORGANIZER_3");
+            output.println("STUDENT_ORGANIZER_4");
             output.println(organizer.getCourses().size());
             for (Course course : organizer.getCourses()) {
                 output.println(course.getName());
@@ -54,7 +54,7 @@ public class OrganizerFile {
         Scanner input = new Scanner(new FileInputStream(filename));
         try {
             String version = input.nextLine();
-            boolean namesOnly = version.equals("STUDENT_ORGANIZER_3");
+            boolean namesOnly = version.equals("STUDENT_ORGANIZER_3") || version.equals("STUDENT_ORGANIZER_4");
             boolean hasSchedule = namesOnly || version.equals("STUDENT_ORGANIZER_2");
             if (!hasSchedule && !version.equals("STUDENT_ORGANIZER_1")) {
                 throw new IllegalArgumentException("Unrecognized file format.");
@@ -116,8 +116,9 @@ public class OrganizerFile {
                 } else if (type.equals("Event")) {
                     activity = new Event(title, date, time, priority, course, details);
                 } else if (type.equals("Study session")) {
-                    activity = new StudySession(title, date, time, priority,
-                            course, Integer.parseInt(details));
+                    StudySession study = new StudySession(title, date, time, priority, course);
+                    study.keepSavedDuration(details);
+                    activity = study;
                 } else {
                     throw new IllegalArgumentException("Unknown activity type.");
                 }

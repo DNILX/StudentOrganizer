@@ -1,26 +1,22 @@
 public class StudySession extends Activity {
-    private int durationMinutes;
+    // Old organizer files can contain a duration. Keep it when saving them again.
+    private String savedDuration = "";
 
     public StudySession(String title, String date, String time, String priority,
-                        Course course, int durationMinutes) {
+                        Course course) {
         super(title, date, time, priority, course);
         if (course == null) {
             throw new IllegalArgumentException("A study session needs a course.");
         }
-        if (durationMinutes <= 0) {
-            throw new IllegalArgumentException("Study duration must be a positive whole number.");
-        }
-        this.durationMinutes = durationMinutes;
     }
 
-    public int getDurationMinutes() {
-        return durationMinutes;
+    public void keepSavedDuration(String value) {
+        savedDuration = value;
     }
 
-    // The file stores just the number so it can be read back as an int.
     @Override
     public String getFileDetail() {
-        return Integer.toString(durationMinutes);
+        return savedDuration;
     }
 
     @Override
@@ -30,6 +26,6 @@ public class StudySession extends Activity {
 
     @Override
     public String getDetails() {
-        return durationMinutes + " minutes";
+        return "";
     }
 }

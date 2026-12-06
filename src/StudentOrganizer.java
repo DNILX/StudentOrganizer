@@ -7,6 +7,7 @@ import javafx.event.EventHandler;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.CheckMenuItem;
 import javafx.scene.control.MenuButton;
@@ -18,11 +19,9 @@ import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
 
 public class StudentOrganizer extends Application {
-    private static final int PAGE_SIZE = 5;
     private Organizer organizer = new Organizer();
     private Week week = new Week("2026-12-06");
     private GridPane calendar = new GridPane();
-    private int page;
     private Label status = new Label("Enter a date to show its week.");
     private TextField weekDate = field("2026-12-06", 9);
     private TextField filename = field("organizer.txt", 14);
@@ -43,8 +42,11 @@ public class StudentOrganizer extends Application {
     private TextField title = field("", 15);
     private TextField start = field("", 5);
     private TextField end = field("", 5);
-    private TextField priority = field("Medium", 7);
-    private TextField category = field("Academic", 10);
+    private ComboBox<String> priority = new ComboBox<String>();
+    private TextField eventCategory = field("Academic", 12);
+    private ComboBox<String> examType = new ComboBox<String>();
+    private Label categoryLabel = new Label();
+    private Label linkedCourseLabel = new Label("Course name");
     private ComboBox<Course> linkedCourse = new ComboBox<Course>();
     private Activity selectedActivity;
     private Image[] markers = new Image[4];
@@ -104,11 +106,10 @@ public class StudentOrganizer extends Application {
         top.add(button("Load"), 7, 0);
         top.add(button("Save"), 8, 0);
         root.add(top, 0, 0);
-        root.add(calendar, 0, 1);
-        GridPane pages = grid();
-        pages.add(button("Earlier times"), 0, 0);
-        pages.add(button("Later times"), 1, 0);
-        root.add(pages, 0, 2);
+        ScrollPane weekView = new ScrollPane(calendar);
+        weekView.setPrefViewportHeight(350);
+        weekView.setPrefViewportWidth(1000);
+        root.add(weekView, 0, 1);
         GridPane choose = grid();
         choose.add(new Label("What do you want to add?"), 0, 0);
         kind.getItems().addAll("Course", "Event", "Exam", "Study session");
@@ -132,7 +133,7 @@ public class StudentOrganizer extends Application {
         }
         addField(courses, 3, 0, "Start (HH:MM)", classStart);
         addField(courses, 4, 0, "End (HH:MM)", classEnd);
-        String[] courseActions = {"Add course", "Find by name", "Update course", "Delete course"};
+        String[] courseActions = {"Add course", "Update course", "Delete course"};
         for (int i = 0; i < courseActions.length; i++) {
             courses.add(button(courseActions[i]), i, 2);
         }
@@ -143,12 +144,14 @@ public class StudentOrganizer extends Application {
         activities.add(activityDay, 1, 1);
         addField(activities, 2, 0, "Start", start);
         addField(activities, 3, 0, "End (optional)", end);
-        addField(activities, 0, 2, "Priority", priority);
-        addField(activities, 1, 2, "Category / study minutes", category);
-        activities.add(new Label("Course name"), 2, 2);
+        priority.getItems().addAll("High", "Medium", "Low");
+        priority.setValue("Medium");
+        activities.add(new Label("Priority"), 0, 2);
+        activities.add(priority, 0, 3);
+        activities.add(categoryLabel, 1, 2);
+        examType.getItems().addAll("Quiz", "Midterm", "Final");
+        examType.setValue("Quiz");
         linkedCourse.setPromptText("Choose a course");
-        activities.add(linkedCourse, 2, 3);
-        activities.add(button("No course"), 3, 3);
         String[] activityActions = {"Add activity", "Update activity", "Complete / reopen", "Delete activity"};
         for (int i = 0; i < activityActions.length; i++) {
             activities.add(button(activityActions[i]), i, 4);
@@ -182,15 +185,20 @@ public class StudentOrganizer extends Application {
             form.add(courses, 0, 0);
         } else if (choice != null) {
             form.add(activities, 0, 0);
-            boolean study = choice.equals("Study session");
-            end.setDisable(study);
-            if (study) {
-                end.setText("");
-                category.setText("60");
-            } else if (choice.equals("Exam")) {
-                category.setText("Quiz");
-            } else {
-                category.setText("Academic");
+            activities.getChildren().removeAll(linkedCourseLabel, linkedCourse);
+            if (!choice.equals("Event")) {
+                activities.add(linkedCourseLabel, 2, 2);
+                activities.add(linkedCourse, 2, 3);
+            }
+            activities.getChildren().remove(eventCategory);
+            activities.getChildren().remove(examType);
+            categoryLabel.setText("");
+            if (choice.equals("Exam")) {
+                categoryLabel.setText("Exam type");
+                activities.add(examType, 1, 3);
+            } else if (choice.equals("Event")) {
+                categoryLabel.setText("Event category");
+                activities.add(eventCategory, 1, 3);
             }
         }
     }
@@ -238,8 +246,12 @@ public class StudentOrganizer extends Application {
         }
         start.setText(activity.getTime());
         end.setText(activity.getEndTime());
-        priority.setText(activity.getPriority());
-        category.setText(activity.getFileDetail());
+        priority.setValue(activity.getPriority());
+        if (activity instanceof Exam) {
+            examType.setValue(activity.getDetails());
+        } else if (activity instanceof Event) {
+            eventCategory.setText(activity.getDetails());
+        }
         linkedCourse.setValue(activity.getCourse());
         status.setText(activity.toString());
     }
@@ -324,7 +336,6 @@ public class StudentOrganizer extends Application {
                 }
             }
         }
-        page = Math.max(0, Math.min(page, (rows.size() - 1) / PAGE_SIZE));
         weekDate.setText(week.getDate(0));
         calendar.getChildren().clear();
         calendar.setHgap(8);
@@ -332,18 +343,15 @@ public class StudentOrganizer extends Application {
         for (int d = 0; d < 7; d++) {
             calendar.add(new Label(Meeting.DAYS[d] + "   " + week.getDate(d)), d, 0);
         }
-        for (int i = 0; i < PAGE_SIZE; i++) {
-            int r = page * PAGE_SIZE + i;
+        for (int i = 0; i < rows.size(); i++) {
             for (int d = 0; d < 7; d++) {
-                if (r < rows.size() && rows.get(r)[d] != null) {
-                    calendar.add(entryCell(rows.get(r)[d]), d, i + 1);
-                } else {
-                    calendar.add(new Label("\n"), d, i + 1);
+                if (rows.get(i)[d] != null) {
+                    calendar.add(entryCell(rows.get(i)[d]), d, i + 1);
                 }
             }
         }
         if (rows.size() == 0) {
-            calendar.add(new Label("No entries this week."), 0, PAGE_SIZE + 1);
+            calendar.add(new Label("No entries this week."), 0, 1);
         }
     }
 
@@ -359,7 +367,7 @@ public class StudentOrganizer extends Application {
         return new Meeting(flags, classStart.getText(), classEnd.getText());
     }
 
-    private Activity readActivity() {
+    private Activity readActivity(boolean updating) {
         Course course = linkedCourse.getValue();
         String name = title.getText();
         int weekday = activityDay.getSelectionModel().getSelectedIndex();
@@ -368,23 +376,19 @@ public class StudentOrganizer extends Application {
         }
         String day = week.getDate(weekday);
         String time = start.getText();
-        String rank = InputCheck.choice(priority.getText(), new String[]{"High", "Medium", "Low"}, "priority");
+        String rank = InputCheck.choice(priority.getValue(), new String[]{"High", "Medium", "Low"}, "priority");
         String type = kind.getValue();
         Activity activity;
         if ("Event".equalsIgnoreCase(type)) {
-            activity = new Event(name, day, time, rank, course, category.getText());
+            course = null;
+            if (updating && selectedActivity instanceof Event) {
+                course = selectedActivity.getCourse();
+            }
+            activity = new Event(name, day, time, rank, course, eventCategory.getText());
         } else if ("Exam".equalsIgnoreCase(type)) {
-            activity = new Exam(name, day, time, rank, course, category.getText());
+            activity = new Exam(name, day, time, rank, course, examType.getValue());
         } else if ("Study session".equalsIgnoreCase(type)) {
-            if (InputCheck.clean(end.getText()).length() > 0) {
-                throw new IllegalArgumentException("For a study session, leave End empty and enter its duration in minutes.");
-            }
-            try {
-                return new StudySession(name, day, time, rank, course,
-                        Integer.parseInt(InputCheck.clean(category.getText())));
-            } catch (NumberFormatException error) {
-                throw new IllegalArgumentException("Enter study minutes in the category field.");
-            }
+            activity = new StudySession(name, day, time, rank, course);
         } else {
             throw new IllegalArgumentException("Use Event, Exam or Study session for the type.");
         }
@@ -406,23 +410,12 @@ public class StudentOrganizer extends Application {
         if (!action.equals(confirmAction)) {
             confirmAction = "";
         }
-        if (action.equals("No course")) {
-            linkedCourse.setValue(null);
-            return;
-        }
         if (action.equals("Show week")) {
             week.show(weekDate.getText());
-            page = 0;
         } else if (action.equals("Previous week")) {
             week.previous();
-            page = 0;
         } else if (action.equals("Next week")) {
             week.next();
-            page = 0;
-        } else if (action.equals("Earlier times")) {
-            page--;
-        } else if (action.equals("Later times")) {
-            page++;
         } else if (action.equals("Load")) {
             if (changed && !confirmed(action)) {
                 return;
@@ -431,18 +424,11 @@ public class StudentOrganizer extends Application {
             selectedCourse = null;
             selectedActivity = null;
             changed = false;
-            page = 0;
             status.setText("Loaded " + filename.getText());
         } else if (action.equals("Save")) {
             OrganizerFile.save(organizer, InputCheck.text(filename.getText(), "Filename"));
             changed = false;
             status.setText("Saved " + filename.getText());
-        } else if (action.equals("Find by name")) {
-            Course course = organizer.findCourse(InputCheck.clean(courseName.getText()));
-            if (course == null) {
-                throw new IllegalArgumentException("Course name was not found.");
-            }
-            selectCourse(course);
         } else {
             edit(action);
             return;
@@ -467,7 +453,7 @@ public class StudentOrganizer extends Application {
             organizer.deleteCourse(selectedCourse);
             selectedCourse = null;
         } else if (action.equals("Add activity") || action.equals("Update activity")) {
-            Activity activity = readActivity();
+            Activity activity = readActivity(action.equals("Update activity"));
             Week target = new Week(activity.getDate());
             if (action.equals("Add activity")) {
                 organizer.addActivity(activity);
@@ -476,7 +462,6 @@ public class StudentOrganizer extends Application {
             }
             selectedActivity = activity;
             week = target;
-            page = 0;
         } else if (action.equals("Complete / reopen")) {
             if (selectedActivity == null) {
                 throw new IllegalArgumentException("Click an activity on the calendar first.");

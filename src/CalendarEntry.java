@@ -58,8 +58,6 @@ public class CalendarEntry {
         String times = time;
         if (activity.getEndTime().length() > 0) {
             times += "–" + activity.getEndTime();
-        } else if (activity instanceof StudySession) {
-            times += " · " + ((StudySession) activity).getDurationMinutes() + " min";
         }
         return times;
     }
